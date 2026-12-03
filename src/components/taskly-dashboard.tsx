@@ -310,7 +310,7 @@ export default function TasklyDashboard() {
 
   return (
     <main className="min-h-screen px-4 pb-24 pt-5 sm:px-7 sm:pt-8 lg:px-10">
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-360">
         <header className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[#e6e8df] pb-5 sm:mb-9 sm:pb-6">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-[15px] bg-[#56744f] text-white shadow-sm">
@@ -390,7 +390,7 @@ export default function TasklyDashboard() {
                   <Clock3 size={17} className="text-[#69865f]" />
                   <h1 className="text-[16px] font-bold tracking-[-0.2px]">Timeline hari ini</h1>
                 </div>
-                <p className="mt-1 pl-[25px] text-[12px] text-[#969990]">24 jam · klik slot untuk menambah jadwal</p>
+                <p className="mt-1 pl-6.25 text-[12px] text-[#969990]">24 jam · klik slot untuk menambah jadwal</p>
               </div>
               <button type="button" onClick={goToNow} className="flex items-center gap-1.5 rounded-lg border border-[#e7e9e2] px-3 py-2 text-[12px] font-medium text-[#60665c] transition hover:bg-[#f7f8f4]">
                 <Clock3 size={14} /> Ke jam sekarang <span className="ml-0.5 text-[#6a8461]">{currentTime}</span>
@@ -409,15 +409,15 @@ export default function TasklyDashboard() {
                     <div
                       key={hour}
                       ref={(element) => { timelineRows.current[hour] = element; }}
-                      className={`relative grid min-h-[76px] grid-cols-[48px_minmax(0,1fr)] border-b border-[#eff0eb] last:border-0 sm:grid-cols-[60px_minmax(0,1fr)] ${isCurrentHour ? "bg-[#fffdfb]" : ""}`}
+                      className={`relative grid min-h-19 grid-cols-[48px_minmax(0,1fr)] border-b border-[#eff0eb] last:border-0 sm:grid-cols-[60px_minmax(0,1fr)] ${isCurrentHour ? "bg-[#fffdfb]" : ""}`}
                     >
-                      <div className="pt-[15px] text-[12px] font-medium tabular-nums text-[#858980]">{String(hour).padStart(2, "0")}:00</div>
+                      <div className="pt-3.75 text-[12px] font-medium tabular-nums text-[#858980]">{String(hour).padStart(2, "0")}:00</div>
                       <div className="relative min-w-0 py-2.5 pl-2">
                         {hourTasks.length === 0 ? (
                           <button
                             type="button"
                             onClick={() => openSchedule(`${String(hour).padStart(2, "0")}:00`)}
-                            className="group flex min-h-[52px] w-full items-center rounded-xl px-2 text-left text-[12px] text-transparent transition hover:bg-[#f8faf6] hover:text-[#84977c] focus-visible:bg-[#f8faf6] focus-visible:text-[#84977c] focus-visible:outline-none"
+                            className="group flex min-h-13 w-full items-center rounded-xl px-2 text-left text-[12px] text-transparent transition hover:bg-[#f8faf6] hover:text-[#84977c] focus-visible:bg-[#f8faf6] focus-visible:text-[#84977c] focus-visible:outline-none"
                             aria-label={`Tambah tugas pukul ${String(hour).padStart(2, "0")}:00`}
                           >
                             <span className="flex items-center gap-1 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100"><Plus size={14} /> Tambah jadwal</span>
@@ -430,7 +430,7 @@ export default function TasklyDashboard() {
                                   type="button"
                                   onClick={() => void toggleTask(task)}
                                   aria-label={task.is_completed ? `Tandai ${task.title} belum selesai` : `Tandai ${task.title} selesai`}
-                                  className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[6px] border transition ${task.is_completed ? "border-[#69865f] bg-[#69865f] text-white" : "border-[#c9cec2] bg-white hover:border-[#69865f]"}`}
+                                  className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md border transition ${task.is_completed ? "border-[#69865f] bg-[#69865f] text-white" : "border-[#c9cec2] bg-white hover:border-[#69865f]"}`}
                                 >
                                   {task.is_completed && <Check size={12} strokeWidth={3} />}
                                 </button>
@@ -444,7 +444,7 @@ export default function TasklyDashboard() {
                         )}
                         {isCurrentHour && (
                           <div className="current-time-line" style={{ top: `${Math.min(minutesIntoHour, 96)}%` }}>
-                            <span className="absolute -top-[10px] right-0 rounded bg-[#de6d60] px-1.5 py-0.5 text-[9px] font-semibold tabular-nums text-white">{currentTime}</span>
+                            <span className="absolute -top-2.5 right-0 rounded bg-[#de6d60] px-1.5 py-0.5 text-[9px] font-semibold tabular-nums text-white">{currentTime}</span>
                           </div>
                         )}
                       </div>
@@ -492,11 +492,11 @@ export default function TasklyDashboard() {
                         type="button"
                         onClick={() => void toggleTask(task)}
                         aria-label={task.is_completed ? `Tandai ${task.title} belum selesai` : `Tandai ${task.title} selesai`}
-                        className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[6px] border transition ${task.is_completed ? "border-[#69865f] bg-[#69865f] text-white" : "border-[#c9cec2] bg-white hover:border-[#69865f]"}`}
+                        className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md border transition ${task.is_completed ? "border-[#69865f] bg-[#69865f] text-white" : "border-[#c9cec2] bg-white hover:border-[#69865f]"}`}
                       >
                         {task.is_completed && <Check size={12} strokeWidth={3} />}
                       </button>
-                      <span className={`min-w-0 flex-1 break-words text-[13px] leading-5 ${task.is_completed ? "text-[#a0a49a] line-through" : "text-[#50564c]"}`}>{task.title}</span>
+                      <span className={`min-w-0 flex-1 wrap-break-word text-[13px] leading-5 ${task.is_completed ? "text-[#a0a49a] line-through" : "text-[#50564c]"}`}>{task.title}</span>
                       <button type="button" onClick={() => openSchedule(currentTime === "--:--" ? "09:00" : currentTime, task)} aria-label={`Jadwalkan ${task.title}`} title="Jadwalkan" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#9a9e95] transition hover:bg-[#edf3e9] hover:text-[#56744f]"><CalendarDays size={15} /></button>
                       <button type="button" onClick={() => void deleteTask(task)} aria-label={`Hapus ${task.title}`} title="Hapus" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#b0b3ac] transition hover:bg-[#fff0ed] hover:text-[#bc6251]"><Trash2 size={14} /></button>
                     </div>
@@ -524,7 +524,7 @@ export default function TasklyDashboard() {
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1f251d]/35 px-4 py-6 backdrop-blur-[2px]" onMouseDown={(event) => { if (event.target === event.currentTarget) setModalOpen(false); }}>
-          <form onSubmit={(event) => void saveScheduledTask(event)} className="w-full max-w-[430px] rounded-[22px] border border-[#eceee7] bg-white p-6 shadow-[0_20px_70px_rgba(29,38,26,0.2)] sm:p-7">
+          <form onSubmit={(event) => void saveScheduledTask(event)} className="w-full max-w-107.5 rounded-[22px] border border-[#eceee7] bg-white p-6 shadow-[0_20px_70px_rgba(29,38,26,0.2)] sm:p-7">
             <div className="mb-6 flex items-start justify-between gap-4">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[1.2px] text-[#7b916f]">{editingQuickTask ? "Pindahkan ke timeline" : "Rencanakan waktumu"}</p>
